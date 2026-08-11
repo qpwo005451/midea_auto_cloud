@@ -131,24 +131,43 @@ DEVICE_MAPPING = {
                 },
                 "db_program": {
                     "options": {
+                        "air_wash": {"db_program": "air_wash"},
                         "baby_clothes": {"db_program": "baby_clothes"},
                         "baby_clothes_dry": {"db_program": 151},
+                        "big": {"db_program": "big"},
                         "clean_stains": {"db_program": "clean_stains"},
                         "cold_wash": {"db_program": "cold_wash"},
+                        "color": {"db_program": "color"},
                         "cook_wash": {"db_program": "cook_wash"},
+                        "cotton": {"db_program": "cotton"},
+                        "down_jacket": {"db_program": "down_jacket"},
+                        "eco": {"db_program": "eco"},
+                        "enzyme": {"db_program": "enzyme"},
                         "fast_wash": {"db_program": 137},
+                        "fast_wash_30": {"db_program": "fast_wash_30"},
+                        "fiber": {"db_program": "fiber"},
                         "hot_wind_dry": {"db_program": 153},
+                        "intelligent": {"db_program": "intelligent"},
+                        "kids": {"db_program": "kids"},
+                        "mixed_wash": {"db_program": "mixed_wash"},
+                        "quick_wash": {"db_program": "quick_wash"},
                         "rinsing_dehydration": {"db_program": "rinsing_dehydration"},
                         "self_wash_5": {"db_program": "self_wash_5"},
+                        "shirt": {"db_program": "shirt"},
                         "single_dehytration": {"db_program": "single_dehytration"},
                         "single_drying": {"db_program": "single_drying"},
                         "small_wash_dry": {"db_program": 138},
                         "socks": {"db_program": 148},
+                        "sport_clothes": {"db_program": "sport_clothes"},
+                        "ssp": {"db_program": "ssp"},
                         "standard": {"db_program": "standard"},
+                        "steep": {"db_program": "steep"},
                         "underpants": {"db_program": 156},
                         "underwear": {"db_program": "underwear"},
-                        "water_ssp": {"db_program": "water_ssp"}
-                   }
+                        "water_ssp": {"db_program": "water_ssp"},
+                        "wool": {"db_program": "wool"}
+                   },
+                    "translation_key": "db_program"
                 },
                 "db_temperature": {
                     "options": {
