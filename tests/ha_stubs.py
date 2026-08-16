@@ -56,6 +56,12 @@ def build_homeassistant_stubs() -> dict[str, types.ModuleType]:
     class UnitOfElectricPotential:
         pass
 
+    class UnitOfEnergy:
+        KILO_WATT_HOUR = "kWh"
+
+    class UnitOfVolume:
+        LITERS = "L"
+
     class UnitOfTemperature:
         pass
 
@@ -64,12 +70,18 @@ def build_homeassistant_stubs() -> dict[str, types.ModuleType]:
 
     const.Platform = Platform
     const.UnitOfElectricPotential = UnitOfElectricPotential
+    const.UnitOfEnergy = UnitOfEnergy
+    const.UnitOfVolume = UnitOfVolume
     const.UnitOfTemperature = UnitOfTemperature
     const.UnitOfTime = UnitOfTime
 
     sensor = types.ModuleType("homeassistant.components.sensor")
     sensor.SensorEntity = _entity_type("SensorEntity")
-    sensor.SensorStateClass = type("SensorStateClass", (), {"MEASUREMENT": "measurement"})
+    sensor.SensorStateClass = type(
+        "SensorStateClass",
+        (),
+        {"MEASUREMENT": "measurement", "TOTAL_INCREASING": "total_increasing"},
+    )
     sensor.SensorDeviceClass = type(
         "SensorDeviceClass",
         (),
@@ -78,6 +90,8 @@ def build_homeassistant_stubs() -> dict[str, types.ModuleType]:
             "BATTERY": "battery",
             "ENUM": "enum",
             "TIMESTAMP": "timestamp",
+            "WATER": "water",
+            "ENERGY": "energy",
         },
     )
 
@@ -177,6 +191,7 @@ def build_homeassistant_stubs() -> dict[str, types.ModuleType]:
     debounce.Debouncer = Debouncer
     device_registry.DeviceInfo = DeviceInfo
     entity.Entity = Entity
+    entity.EntityCategory = type("EntityCategory", (), {"DIAGNOSTIC": "diagnostic"})
 
     homeassistant.const = const
     homeassistant.components = components
