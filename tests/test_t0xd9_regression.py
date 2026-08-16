@@ -120,3 +120,14 @@ def test_t0xd9_dc_program_options_match_deployed_contract(
     actual = t0xd9_default_mapping["entities"]["select"]["dc_program"]["options"]
     assert actual == expected
 
+
+def test_candidate_manifest_metadata(repo_root: Path) -> None:
+    manifest_path = repo_root / "custom_components" / "midea_auto_cloud" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["domain"] == "midea_auto_cloud"
+    assert manifest["requirements"] == ["lupa>=2.0"]
+    assert manifest["codeowners"] == ["@qpwo005451"]
+    assert manifest["documentation"] == "https://github.com/qpwo005451/midea_auto_cloud#readme"
+    assert manifest["issue_tracker"] == "https://github.com/qpwo005451/midea_auto_cloud/issues"
+    assert manifest["version"] == "v0.4.13-d9.2"
+
