@@ -81,3 +81,36 @@ class SetupDevice:
 
     def register_update(self, callback):
         return None
+
+
+class UnsupportedCloudResponse:
+    pass
+
+
+def recognized_cloud(device_module, responses=None, *, control_result=True, control_error=None):
+    base = device_module.MSmartHomeCloud
+
+    class FakeMSmartHomeCloud(base):
+        def __init__(self):
+            self.responses = list(responses or [])
+            self.calls = []
+            self.controls = []
+            self._lua_status_analysis_error = False
+            self._lua_status_analysis_msg = None
+
+        async def get_device_status(self, **kwargs):
+            self.calls.append(dict(kwargs))
+            response = self.responses.pop(0)
+            self._lua_status_analysis_error = isinstance(response, UnsupportedCloudResponse)
+            self._lua_status_analysis_msg = (
+                "lua analysis exception" if self._lua_status_analysis_error else None
+            )
+            return None if self._lua_status_analysis_error else response
+
+        async def send_device_control(self, **kwargs):
+            self.controls.append(dict(kwargs))
+            if control_error is not None:
+                raise control_error
+            return control_result
+
+    return FakeMSmartHomeCloud()
