@@ -406,7 +406,7 @@ class MiedaDevice(threading.Thread):
             new_status[attribute] = value
 
             # 针对T0xD9复式洗衣机，当本地变更 db_location_selection 时，调整 db_location
-            if self._device_type == 0xD9:
+            if self._device_type == 0xD9 and attribute.startswith("db_"):
                 if attribute == "db_location_selection":
                     self._handle_t0xd9_db_location_selection(new_status, value)
                 # 非 db_location_selection 更新，根据 db_position 设置 db_location
@@ -456,7 +456,9 @@ class MiedaDevice(threading.Thread):
                 new_status[attribute] = value
 
         # 针对T0xD9复式洗衣机，根据 db_location_selection 调整 db_location
-        if self._device_type == 0xD9:
+        if self._device_type == 0xD9 and any(
+            attribute.startswith("db_") for attribute in attributes
+        ):
             if "db_location_selection" in attributes:
                 location_selection = attributes["db_location_selection"]
                 self._handle_t0xd9_db_location_selection(new_status, location_selection)
