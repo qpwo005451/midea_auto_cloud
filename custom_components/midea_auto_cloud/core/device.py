@@ -129,10 +129,8 @@ class MiedaDevice(threading.Thread):
         # 处理T0xD9复式洗衣机的db_location_selection更新
         if value == "left":
             status["db_location"] = 1
-            self._attributes["db_location"] = 1
         elif value == "right":
             status["db_location"] = 2
-            self._attributes["db_location"] = 2
 
     def _adjust_t0xd9_db_location_based_on_position(self, status=None):
         # 根据db_position调整T0xD9复式洗衣机的db_location

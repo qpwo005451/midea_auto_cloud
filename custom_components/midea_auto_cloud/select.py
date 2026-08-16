@@ -151,7 +151,6 @@ class MideaSelectEntity(MideaEntity, SelectEntity):
         if not new_status:
             return
 
-        self._last_option = option
         command = self._config.get("command")
         merged_command = {}
         if isinstance(new_status, dict):
@@ -168,3 +167,4 @@ class MideaSelectEntity(MideaEntity, SelectEntity):
             await self.async_set_attributes(merged_command)
         else:
             await self.async_set_attributes(new_status)
+        self._last_option = option
