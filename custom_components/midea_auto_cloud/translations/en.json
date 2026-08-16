@@ -845,41 +845,16 @@
         }
       },
       "dehydration_speed": {
-        "name": "Dehydration Speed",
-        "state": {
-          "1000转": "1000 rpm",
-          "800转": "800 rpm",
-          "免脱水": "No spin"
-        }
+        "name": "Dehydration Speed"
       },
       "soak_count": {
-        "name": "Rinse Count",
-        "state": {
-          "1次": "1 time",
-          "2次": "2 times",
-          "3次": "3 times",
-          "4次": "4 times",
-          "5次": "5 times"
-        }
+        "name": "Rinse Count"
       },
       "detergent": {
-        "name": "Detergent",
-        "state": {
-          "L1": "L1",
-          "L2": "L2",
-          "L3": "L3",
-          "关闭": "Off"
-        }
+        "name": "Detergent"
       },
       "temperature": {
-        "name": "Temperature",
-        "state": {
-          "30℃": "30°C",
-          "40℃": "40°C",
-          "60℃": "60°C",
-          "95℃": "95°C",
-          "冷水": "Cold water"
-        }
+        "name": "Temperature"
       },
       "water_status": {
         "name": "Water Status",
@@ -1049,16 +1024,7 @@
         "name": "DB Temperature"
       },
       "db_dry": {
-        "name": "DB Dry",
-        "state": {
-          "关闭": "Off",
-          "定时120": "120 minutes",
-          "定时180": "180 minutes",
-          "定时240": "240 minutes",
-          "定时30": "30 minutes",
-          "定时60": "60 minutes",
-          "智能": "Smart"
-        }
+        "name": "DB Dry"
       },
       "water_level": {
         "name": "Water Level",
@@ -1728,16 +1694,7 @@
         }
       },
       "dry_time": {
-        "name": "Dry Duration",
-        "state": {
-          "120分钟": "120 minutes",
-          "180分钟": "180 minutes",
-          "240分钟": "240 minutes",
-          "30分钟": "30 minutes",
-          "60分钟": "60 minutes",
-          "90分钟": "90 minutes",
-          "关闭": "Off"
-        }
+        "name": "Dry Duration"
       },
       "dc_program": {
         "name": "Dry Program",
@@ -1808,22 +1765,10 @@
         }
       },
       "smell_time": {
-        "name": "Deodorize Duration",
-        "state": {
-          "120分钟": "120 minutes",
-          "30分钟": "30 minutes",
-          "60分钟": "60 minutes",
-          "90分钟": "90 minutes",
-          "关闭": "Off"
-        }
+        "name": "Deodorize Duration"
       },
       "temperature_level": {
-        "name": "Temperature Level",
-        "state": {
-          "中温": "Medium",
-          "低温": "Low",
-          "高温": "High"
-        }
+        "name": "Temperature Level"
       }
     },
     "sensor": {

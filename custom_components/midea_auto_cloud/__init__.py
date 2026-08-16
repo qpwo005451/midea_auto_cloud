@@ -13,6 +13,7 @@ except ImportError:
     from homeassistant.util.json import save_json
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+import homeassistant.helpers.config_validation as cv
 from homeassistant.core import (
     HomeAssistant,
 )
@@ -50,6 +51,9 @@ from .const import (
     CONF_PASSWORD, CONF_SERVER,
     CONF_CATEGORY,
 )
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
