@@ -130,4 +130,3 @@ def test_candidate_manifest_metadata(repo_root: Path) -> None:
     assert manifest["documentation"] == "https://github.com/qpwo005451/midea_auto_cloud#readme"
     assert manifest["issue_tracker"] == "https://github.com/qpwo005451/midea_auto_cloud/issues"
     assert manifest["version"] == "v0.4.13-d9.2"
-
