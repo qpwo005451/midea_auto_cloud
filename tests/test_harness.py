@@ -12,7 +12,7 @@ import Crypto
 import lupa
 import requests
 
-from ha_stubs import load_t0xd9_default_mapping
+from ha_stubs import import_integration_modules, load_t0xd9_default_mapping
 
 
 DIRECT_VERSIONS = {
@@ -24,6 +24,15 @@ DIRECT_VERSIONS = {
     "pytest": "8.3.5",
     "pytest-asyncio": "0.25.3",
 }
+TARGET_MODULES = (
+    "device_mapping.T0xD9",
+    "select",
+    "number",
+    "lock",
+    "platform_setup",
+    "core.device",
+    "data_coordinator",
+)
 
 
 def test_clean_python_312_environment() -> None:
@@ -45,8 +54,14 @@ def test_clean_python_312_environment() -> None:
         assert importlib.metadata.version(package) == version
 
 
-def test_fork_t0xd9_mapping_imports_with_explicit_stubs() -> None:
+def test_upstream_modules_import_with_explicit_stubs() -> None:
     repo_root = Path(__file__).resolve().parents[1]
+    modules = import_integration_modules(repo_root, TARGET_MODULES)
+    assert tuple(modules) == TARGET_MODULES
+    source_root = (repo_root / "custom_components" / "midea_auto_cloud").resolve()
+    for module in modules.values():
+        assert Path(module.__file__).resolve().is_relative_to(source_root)
+
     mapping = load_t0xd9_default_mapping(repo_root)
     assert mapping["queries"]
     assert mapping["entities"]

@@ -92,10 +92,10 @@ def _read_deployed_contract(repo_root: Path) -> dict:
     return json.loads(fixture_path.read_text(encoding="utf-8"))
 
 
-def test_t0xd9_complete_mapping_matches_deployed_contract(
-    repo_root: Path, t0xd9_default_mapping: dict
+def test_t0xd9_complete_mapping_contract(
+    t0xd9_default_mapping: dict, t0xd9_expected_mapping: dict
 ) -> None:
-    assert t0xd9_default_mapping == _read_deployed_contract(repo_root)
+    assert t0xd9_default_mapping == t0xd9_expected_mapping
 
 
 def test_t0xd9_db_program_options_match_deployed_contract(
