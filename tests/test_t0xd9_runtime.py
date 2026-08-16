@@ -62,6 +62,7 @@ async def test_dual_drum_polling_keeps_both_channels_and_skips_unsupported_query
     assert await device.refresh_status() is True
     assert await device.refresh_status() is True
     assert [call["query"]["query_type"] for call in cloud.calls] == ["db", "dc", "db", "dc", "dc"]
+    assert device._skipped_queries == {(("query_type", "db"),)}
     assert device.attributes["dc_program"] == "wool"
 
 
