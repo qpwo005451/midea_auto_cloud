@@ -102,3 +102,33 @@ async def test_failed_location_write_restores_location_state(
 
     assert device.attributes["db_location"] == before["db_location"]
     assert device.attributes["db_location_selection"] == before["db_location_selection"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("use_multiple", [False, True])
+async def test_successful_location_write_commits_derived_location(
+    use_multiple: bool,
+) -> None:
+    modules = load_modules("core.device")
+    cloud = recognized_cloud(modules["core.device"], control_result=True)
+    device = make_device(
+        modules["core.device"],
+        cloud=cloud,
+        attributes={
+            "db_position": 1,
+            "db_location": 1,
+            "db_location_selection": "left",
+        },
+    )
+
+    if use_multiple:
+        result = await device.set_attributes({"db_location_selection": "right"})
+    else:
+        result = await device.set_attribute("db_location_selection", "right")
+
+    assert result is True
+    assert cloud.controls[0]["control"] == {
+        "db_location_selection": "right",
+        "db_location": 2,
+    }
+    assert device.attributes["db_location"] == 2
