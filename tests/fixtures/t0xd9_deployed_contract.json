@@ -1,0 +1,717 @@
+{
+  "calculate": {
+    "get": [
+      {
+        "lvalue": "[remaining_time]",
+        "rvalue": "[db_remain_time]"
+      }
+    ],
+    "set": {}
+  },
+  "entities": {
+    "binary_sensor": {
+      "db_bucket_water_overheating": {
+        "device_class": "problem",
+        "translation_key": "bucket_water_overheating"
+      },
+      "db_detergent_needed": {
+        "device_class": "problem",
+        "translation_key": "detergent_lack"
+      },
+      "db_door_opened": {
+        "device_class": "opening",
+        "translation_key": "door_opened"
+      },
+      "db_drying_tunnel_overheating": {
+        "device_class": "problem",
+        "translation_key": "drying_tunnel_overheating"
+      }
+    },
+    "number": {
+      "db_appointment_time": {
+        "max": 1440,
+        "min": 30,
+        "step": 30,
+        "translation_key": "db_appointment_time",
+        "unit_of_measurement": "min"
+      },
+      "dc_appointment_time": {
+        "max": 1440,
+        "min": 30,
+        "step": 30,
+        "translation_key": "dc_appointment_time",
+        "unit_of_measurement": "min"
+      }
+    },
+    "select": {
+      "db_dehydration_speed": {
+        "options": {
+          "1000\u8f6c": {
+            "db_dehydration_speed": 4
+          },
+          "800\u8f6c": {
+            "db_dehydration_speed": 3
+          },
+          "\u514d\u8131\u6c34": {
+            "db_dehydration_speed": 0
+          }
+        },
+        "translation_key": "dehydration_speed"
+      },
+      "db_detergent": {
+        "options": {
+          "L1": {
+            "db_detergent": 1
+          },
+          "L2": {
+            "db_detergent": 2
+          },
+          "L3": {
+            "db_detergent": 3
+          },
+          "\u5173\u95ed": {
+            "db_detergent": 0
+          }
+        },
+        "translation_key": "detergent"
+      },
+      "db_dry": {
+        "options": {
+          "\u5173\u95ed": {
+            "db_dry": 0
+          },
+          "\u5b9a\u65f6120": {
+            "db_dry": 7
+          },
+          "\u5b9a\u65f6180": {
+            "db_dry": 11
+          },
+          "\u5b9a\u65f6240": {
+            "db_dry": 12
+          },
+          "\u5b9a\u65f630": {
+            "db_dry": 4
+          },
+          "\u5b9a\u65f660": {
+            "db_dry": 5
+          },
+          "\u667a\u80fd": {
+            "db_dry": 1
+          }
+        }
+      },
+      "db_location_selection": {
+        "options": {
+          "left": {
+            "db_location_selection": "left"
+          },
+          "right": {
+            "db_location_selection": "right"
+          }
+        }
+      },
+      "db_program": {
+        "options": {
+          "air_wash": {
+            "db_program": "air_wash"
+          },
+          "baby_clothes": {
+            "db_program": "baby_clothes"
+          },
+          "baby_clothes_dry": {
+            "db_program": 151
+          },
+          "big": {
+            "db_program": "big"
+          },
+          "clean_stains": {
+            "db_program": "clean_stains"
+          },
+          "cold_wash": {
+            "db_program": "cold_wash"
+          },
+          "color": {
+            "db_program": "color"
+          },
+          "cook_wash": {
+            "db_program": "cook_wash"
+          },
+          "cotton": {
+            "db_program": "cotton"
+          },
+          "down_jacket": {
+            "db_program": "down_jacket"
+          },
+          "eco": {
+            "db_program": "eco"
+          },
+          "enzyme": {
+            "db_program": "enzyme"
+          },
+          "fast_wash": {
+            "db_program": 137
+          },
+          "fast_wash_30": {
+            "db_program": "fast_wash_30"
+          },
+          "fiber": {
+            "db_program": "fiber"
+          },
+          "hot_wind_dry": {
+            "db_program": 153
+          },
+          "intelligent": {
+            "db_program": "intelligent"
+          },
+          "kids": {
+            "db_program": "kids"
+          },
+          "mixed_wash": {
+            "db_program": "mixed_wash"
+          },
+          "quick_wash": {
+            "db_program": "quick_wash"
+          },
+          "rinsing_dehydration": {
+            "db_program": "rinsing_dehydration"
+          },
+          "self_wash_5": {
+            "db_program": "self_wash_5"
+          },
+          "shirt": {
+            "db_program": "shirt"
+          },
+          "single_dehytration": {
+            "db_program": "single_dehytration"
+          },
+          "single_drying": {
+            "db_program": "single_drying"
+          },
+          "small_wash_dry": {
+            "db_program": 138
+          },
+          "socks": {
+            "db_program": 148
+          },
+          "sport_clothes": {
+            "db_program": "sport_clothes"
+          },
+          "ssp": {
+            "db_program": "ssp"
+          },
+          "standard": {
+            "db_program": "standard"
+          },
+          "steep": {
+            "db_program": "steep"
+          },
+          "underpants": {
+            "db_program": 156
+          },
+          "underwear": {
+            "db_program": "underwear"
+          },
+          "water_ssp": {
+            "db_program": "water_ssp"
+          },
+          "wool": {
+            "db_program": "wool"
+          }
+        },
+        "translation_key": "db_program"
+      },
+      "db_rinse_count": {
+        "options": {
+          "1\u6b21": {
+            "db_rinse_count": 1
+          },
+          "2\u6b21": {
+            "db_rinse_count": 2
+          },
+          "3\u6b21": {
+            "db_rinse_count": 3
+          },
+          "4\u6b21": {
+            "db_rinse_count": 4
+          },
+          "5\u6b21": {
+            "db_rinse_count": 5
+          }
+        },
+        "translation_key": "soak_count"
+      },
+      "db_temperature": {
+        "options": {
+          "30\u2103": {
+            "db_temperature": 3
+          },
+          "40\u2103": {
+            "db_temperature": 4
+          },
+          "60\u2103": {
+            "db_temperature": 5
+          },
+          "95\u2103": {
+            "db_temperature": 6
+          },
+          "\u51b7\u6c34": {
+            "db_temperature": 0
+          }
+        },
+        "translation_key": "temperature"
+      },
+      "dc_dry_time": {
+        "options": {
+          "120\u5206\u949f": {
+            "dc_dry_time": 120
+          },
+          "180\u5206\u949f": {
+            "dc_dry_time": 180
+          },
+          "240\u5206\u949f": {
+            "dc_dry_time": 240
+          },
+          "30\u5206\u949f": {
+            "dc_dry_time": 30
+          },
+          "60\u5206\u949f": {
+            "dc_dry_time": 60
+          },
+          "90\u5206\u949f": {
+            "dc_dry_time": 90
+          },
+          "\u5173\u95ed": {
+            "dc_dry_time": 0
+          }
+        },
+        "translation_key": "dry_time"
+      },
+      "dc_program": {
+        "options": {
+          "ai_intelligent_dry": {
+            "dc_program": "ai_intelligent_dry"
+          },
+          "air_wash": {
+            "dc_program": "air_wash"
+          },
+          "baby_clothes": {
+            "dc_program": "baby_clothes"
+          },
+          "bedsheet": {
+            "dc_program": "bedsheet"
+          },
+          "big": {
+            "dc_program": "big"
+          },
+          "bracket_dry": {
+            "dc_program": "bracket_dry"
+          },
+          "bucket_self_clean": {
+            "dc_program": "bucket_self_clean"
+          },
+          "cold_air_fresh_air": {
+            "dc_program": "cold_air_fresh_air"
+          },
+          "cotton": {
+            "dc_program": "cotton"
+          },
+          "degerm": {
+            "dc_program": "degerm"
+          },
+          "dehumidification": {
+            "dc_program": "dehumidification"
+          },
+          "dehumidify": {
+            "dc_program": "dehumidify"
+          },
+          "down_jacket": {
+            "dc_program": "down_jacket"
+          },
+          "eco_dry": {
+            "dc_program": "eco_dry"
+          },
+          "fiber": {
+            "dc_program": "fiber"
+          },
+          "fixed_time_dry": {
+            "dc_program": "fixed_time_dry"
+          },
+          "four_piece_suit": {
+            "dc_program": "four_piece_suit"
+          },
+          "fresh_air": {
+            "dc_program": "fresh_air"
+          },
+          "hot_air_dry": {
+            "dc_program": "hot_air_dry"
+          },
+          "intelligent_dry": {
+            "dc_program": "intelligent_dry"
+          },
+          "ion_degerm": {
+            "dc_program": "ion_degerm"
+          },
+          "jacket": {
+            "dc_program": "jacket"
+          },
+          "jean": {
+            "dc_program": "jean"
+          },
+          "light_dry": {
+            "dc_program": "light_dry"
+          },
+          "light_dry_baby_warm_clothe": {
+            "dc_program": "light_dry_baby_warm_clothe"
+          },
+          "light_dry_big": {
+            "dc_program": "light_dry_big"
+          },
+          "light_dry_chiffon": {
+            "dc_program": "light_dry_chiffon"
+          },
+          "light_dry_cotton": {
+            "dc_program": "light_dry_cotton"
+          },
+          "light_dry_down_jacket": {
+            "dc_program": "light_dry_down_jacket"
+          },
+          "light_dry_leather_clothe_care": {
+            "dc_program": "light_dry_leather_clothe_care"
+          },
+          "light_dry_mink_skin": {
+            "dc_program": "light_dry_mink_skin"
+          },
+          "light_dry_pajamas": {
+            "dc_program": "light_dry_pajamas"
+          },
+          "light_dry_pizex": {
+            "dc_program": "light_dry_pizex"
+          },
+          "light_dry_plush_toy": {
+            "dc_program": "light_dry_plush_toy"
+          },
+          "light_dry_seasonal_dispel": {
+            "dc_program": "light_dry_seasonal_dispel"
+          },
+          "light_dry_shirt": {
+            "dc_program": "light_dry_shirt"
+          },
+          "light_dry_silk": {
+            "dc_program": "light_dry_silk"
+          },
+          "light_dry_silk_quilt": {
+            "dc_program": "light_dry_silk_quilt"
+          },
+          "light_dry_suit": {
+            "dc_program": "light_dry_suit"
+          },
+          "light_dry_towel": {
+            "dc_program": "light_dry_towel"
+          },
+          "light_dry_wool": {
+            "dc_program": "light_dry_wool"
+          },
+          "light_dry_wool_coat": {
+            "dc_program": "light_dry_wool_coat"
+          },
+          "low_temp_dry": {
+            "dc_program": "low_temp_dry"
+          },
+          "mixed_wash": {
+            "dc_program": "mixed_wash"
+          },
+          "night_dry": {
+            "dc_program": "night_dry"
+          },
+          "outdoor": {
+            "dc_program": "outdoor"
+          },
+          "plush": {
+            "dc_program": "plush"
+          },
+          "quick_dry": {
+            "dc_program": "quick_dry"
+          },
+          "quick_dry_clothes": {
+            "dc_program": "quick_dry_clothes"
+          },
+          "shirt": {
+            "dc_program": "shirt"
+          },
+          "silk": {
+            "dc_program": "silk"
+          },
+          "small": {
+            "dc_program": "small"
+          },
+          "sport_clothes": {
+            "dc_program": "sport_clothes"
+          },
+          "standard": {
+            "dc_program": "standard"
+          },
+          "steam_care": {
+            "dc_program": "steam_care"
+          },
+          "sun_quilt": {
+            "dc_program": "sun_quilt"
+          },
+          "towel": {
+            "dc_program": "towel"
+          },
+          "underwear": {
+            "dc_program": "underwear"
+          },
+          "uniforms": {
+            "dc_program": "uniforms"
+          },
+          "western_trouser": {
+            "dc_program": "western_trouser"
+          },
+          "wool": {
+            "dc_program": "wool"
+          },
+          "wool_care": {
+            "dc_program": "wool_care"
+          },
+          "yoga_clothes": {
+            "dc_program": "yoga_clothes"
+          }
+        },
+        "translation_key": "dc_program"
+      },
+      "dc_smell_time": {
+        "options": {
+          "120\u5206\u949f": {
+            "dc_smell_time": 120
+          },
+          "30\u5206\u949f": {
+            "dc_smell_time": 30
+          },
+          "60\u5206\u949f": {
+            "dc_smell_time": 60
+          },
+          "90\u5206\u949f": {
+            "dc_smell_time": 90
+          },
+          "\u5173\u95ed": {
+            "dc_smell_time": 0
+          }
+        },
+        "translation_key": "smell_time"
+      },
+      "dc_temperature_level": {
+        "options": {
+          "\u4e2d\u6e29": {
+            "dc_temperature_level": 1
+          },
+          "\u4f4e\u6e29": {
+            "dc_temperature_level": 0
+          },
+          "\u9ad8\u6e29": {
+            "dc_temperature_level": 2
+          }
+        },
+        "translation_key": "temperature_level"
+      }
+    },
+    "sensor": {
+      "db_appointment_end_time": {
+        "device_class": "timestamp",
+        "translation_key": "db_appointment_end_time"
+      },
+      "db_error_code": {
+        "device_class": "enum"
+      },
+      "db_progress": {
+        "device_class": "battery",
+        "state_class": "measurement",
+        "unit_of_measurement": "%"
+      },
+      "db_remain_time": {
+        "device_class": "duration",
+        "state_class": "measurement",
+        "unit_of_measurement": "min"
+      },
+      "db_running_status": {
+        "device_class": "enum",
+        "translation_key": "running_status"
+      },
+      "dc_appointment_end_time": {
+        "device_class": "timestamp",
+        "translation_key": "dc_appointment_end_time"
+      },
+      "dc_dry_status": {
+        "device_class": "enum",
+        "translation_key": "dc_dry_status"
+      },
+      "dc_error_code": {
+        "device_class": "enum"
+      },
+      "dc_intensity": {
+        "device_class": "enum"
+      },
+      "dc_material": {
+        "device_class": "enum"
+      },
+      "dc_remain_time": {
+        "device_class": "duration",
+        "state_class": "measurement",
+        "unit_of_measurement": "min"
+      },
+      "dc_running_status": {
+        "device_class": "enum",
+        "translation_key": "dc_running_status"
+      }
+    },
+    "switch": {
+      "db_appointment": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ],
+        "translation_key": "db_appointment"
+      },
+      "db_baby_lock": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ],
+        "translation_key": "db_baby_lock"
+      },
+      "db_control_status": {
+        "device_class": "switch",
+        "rationale": [
+          "pause",
+          "start"
+        ],
+        "translation_key": "db_control_status"
+      },
+      "db_power": {
+        "device_class": "switch"
+      },
+      "db_wash_dry_link": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ],
+        "translation_key": "db_wash_dry_link"
+      },
+      "dc_ai": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ],
+        "translation_key": "dc_ai"
+      },
+      "dc_appointment": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ],
+        "translation_key": "dc_appointment"
+      },
+      "dc_baby_lock": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ],
+        "translation_key": "dc_baby_lock"
+      },
+      "dc_control_status": {
+        "device_class": "switch",
+        "rationale": [
+          "pause",
+          "start"
+        ],
+        "translation_key": "dc_control_status"
+      },
+      "dc_cycle_memory": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ],
+        "translation_key": "dc_cycle_memory"
+      },
+      "dc_intelligent_dampproof": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ]
+      },
+      "dc_light": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ]
+      },
+      "dc_multidimensional_sterilize": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ]
+      },
+      "dc_power": {
+        "device_class": "switch"
+      },
+      "dc_prevent_wrinkle": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ]
+      },
+      "dc_remind_sound": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ]
+      },
+      "dc_smell": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ],
+        "translation_key": "dc_smell"
+      },
+      "dc_steam": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ]
+      },
+      "dc_sterilize": {
+        "device_class": "switch",
+        "rationale": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "queries": [
+    {
+      "query_type": "db"
+    },
+    {
+      "query_type": "dc"
+    }
+  ],
+  "rationale": [
+    "off",
+    "on"
+  ]
+}
