@@ -58,34 +58,41 @@ def test_t0xd9_mapping_does_not_expose_dc_location_selection(t0xd9_default_mappi
 
 
 @pytest.mark.parametrize("language", ["en.json", "zh-Hans.json"])
-def test_t0xd9_translations_include_dual_drum_entity_keys(repo_root: Path, language: str) -> None:
+def test_t0xd9_translation_effective_keys_and_select_states(
+    repo_root: Path, language: str, t0xd9_default_mapping: dict
+) -> None:
     data = _read_translation(repo_root, language)
-    required_by_platform = {
-        "switch": {"db_wash_dry_link", "dc_appointment", "db_appointment"},
-        "number": {"dc_appointment_time", "db_appointment_time"},
-        "sensor": {"dc_running_status", "dc_appointment_end_time", "db_appointment_end_time"},
-    }
+    translations = data["entity"]
+    missing_entities = []
+    missing_states = []
 
-    missing = {
-        platform: sorted(required - set(data["entity"].get(platform, {})))
-        for platform, required in required_by_platform.items()
-        if required - set(data["entity"].get(platform, {}))
-    }
-    assert not missing, f"{language} is missing D9 translation keys in the expected platforms: {missing}"
+    for platform, platform_entities in t0xd9_default_mapping["entities"].items():
+        translated_platform = translations.get(platform, {})
+        for entity_key, config in platform_entities.items():
+            effective_key = config.get("translation_key", entity_key)
+            translated_entity = translated_platform.get(effective_key)
+            if not isinstance(translated_entity, dict):
+                missing_entities.append(f"{platform}.{effective_key}")
+                continue
+            if platform != "select":
+                continue
 
+            states = translated_entity.get("state", {})
+            option_keys = set((config.get("options") or {}).keys())
+            actual_keys = {
+                key for key, label in states.items()
+                if isinstance(label, str) and label.strip()
+            }
+            absent = sorted(option_keys - actual_keys)
+            if absent:
+                missing_states.append(f"{effective_key}: {absent}")
+            if effective_key in {"db_program", "dc_program"}:
+                assert set(states) == option_keys, (
+                    f"{language} {effective_key} state keys differ from its exact option set"
+                )
 
-@pytest.mark.parametrize("language", ["en.json", "zh-Hans.json"])
-def test_t0xd9_translations_include_dc_program_states(repo_root: Path, language: str) -> None:
-    data = _read_translation(repo_root, language)
-    select_entities = data["entity"]["select"]
-
-    assert "dc_program" in select_entities, f"{language} is missing entity.select.dc_program"
-
-    states = select_entities["dc_program"].get("state", {})
-    missing_states = sorted({"mixed_wash", "light_dry_silk"} - set(states))
-    assert not missing_states, (
-        f"{language} entity.select.dc_program.state is missing labels for {missing_states}"
-    )
+    assert not missing_entities, f"{language} missing effective entity keys: {missing_entities}"
+    assert not missing_states, f"{language} missing non-empty select states: {missing_states}"
 
 def _read_deployed_contract(repo_root: Path) -> dict:
     fixture_path = repo_root / "tests" / "fixtures" / "t0xd9_deployed_contract.json"

@@ -893,16 +893,41 @@
         }
       },
       "dehydration_speed": {
-        "name": "转速"
+        "name": "转速",
+        "state": {
+          "1000转": "1000转",
+          "800转": "800转",
+          "免脱水": "免脱水"
+        }
       },
       "soak_count": {
-        "name": "漂洗次数"
+        "name": "漂洗次数",
+        "state": {
+          "1次": "1次",
+          "2次": "2次",
+          "3次": "3次",
+          "4次": "4次",
+          "5次": "5次"
+        }
       },
       "detergent": {
-        "name": "洗衣液(智投)"
+        "name": "洗衣液(智投)",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3",
+          "关闭": "关闭"
+        }
       },
       "temperature": {
-        "name": "温度"
+        "name": "温度",
+        "state": {
+          "30℃": "30℃",
+          "40℃": "40℃",
+          "60℃": "60℃",
+          "95℃": "95℃",
+          "冷水": "冷水"
+        }
       },
       "water_status": {
         "name": "水位状态",
@@ -1043,95 +1068,41 @@
       "db_program": {
         "name": "洗涤程序",
         "state": {
-          "cotton": "棉麻",
-          "eco": "节能",
-          "fast_wash": "快洗",
-          "mixed_wash": "混合洗",
-          "wool": "羊毛",
-          "ssp": "SSP",
-          "sport_clothes": "运动服",
-          "single_dehytration": "单脱水",
-          "rinsing_dehydration": "漂+脱",
-          "big": "大件",
-          "baby_clothes": "婴儿服",
-          "down_jacket": "羽绒服",
-          "color": "彩色",
-          "intelligent": "智能",
-          "quick_wash": "快速洗",
-          "shirt": "衬衫",
-          "fiber": "化纤",
-          "enzyme": "酶洗",
-          "underwear": "文胸",
-          "outdoor": "户外",
           "air_wash": "空气洗",
-          "single_drying": "单烘干",
-          "steep": "浸泡",
-          "kids": "童装",
-          "water_baby_clothes": "水洗婴儿服",
-          "fast_wash_30": "快洗30",
-          "water_shirt": "水洗衬衫",
-          "water_mixed_wash": "水洗混合",
-          "water_fiber": "水洗化纤",
-          "water_kids": "水洗童装",
-          "water_underwear": "水洗内衣",
-          "specialist": "专家",
-          "love": "爱心",
-          "water_intelligent": "水洗智能",
-          "water_steep": "水洗浸泡",
-          "water_fast_wash_30": "水洗快洗30",
-          "new_water_cotton": "新水洗棉",
-          "water_eco": "水洗节能",
-          "wash_drying_60": "洗烘60",
-          "self_wash_5": "筒自洁",
-          "fast_wash_min": "快洗分钟",
-          "mixed_wash_min": "混合洗分钟",
-          "dehydration_min": "脱水分钟",
-          "self_wash_min": "自洁分钟",
-          "baby_clothes_min": "婴儿服分钟",
-          "silk_wash": "真丝洗",
-          "prevent_allergy": "防过敏",
-          "cold_wash": "冷水洗",
-          "soft_wash": "轻柔洗",
-          "remove_mite_wash": "除螨洗",
-          "water_intense_wash": "水洗强洗",
-          "fast_dry": "快干",
-          "water_outdoor": "水洗户外",
-          "spring_autumn_wash": "春秋洗",
-          "summer_wash": "夏季洗",
-          "winter_wash": "冬季洗",
-          "jean": "牛仔",
-          "new_clothes_wash": "新衣洗",
-          "silk": "真丝",
-          "insight_wash": "洞察洗",
-          "fitness_clothes": "健身服",
-          "mink": "貂皮",
-          "fresh_air": "新风",
-          "bucket_dry": "桶烘干",
-          "jacket": "夹克",
-          "bath_towel": "浴巾",
-          "night_fresh_wash": "夜间清新洗",
-          "degerm": "除菌",
-          "heart_wash": "爱心洗",
-          "water_cold_wash": "水洗冷水",
-          "water_prevent_allergy": "水洗防过敏",
-          "water_remove_mite_wash": "水洗除螨",
-          "water_ssp": "深度洁筒",
-          "standard": "标准",
-          "green_wool": "绿色羊毛",
-          "cook_wash": "高温煮洗",
-          "fresh_remove_wrinkle": "清新去皱",
-          "steam_sterilize_wash": "蒸汽杀菌洗",
-          "sterilize_wash": "杀菌洗",
-          "white_clothes_clean": "白衣清洁",
-          "clean_stains": "特渍洗",
-          "prevent_cross_color": "防串色",
-          "quick_dry_clothes": "快干衣物",
-          "yoga_clothes": "瑜伽服",
+          "baby_clothes": "婴儿服",
           "baby_clothes_dry": "婴童服烘",
+          "big": "大件",
+          "clean_stains": "特渍洗",
+          "cold_wash": "冷水洗",
+          "color": "彩色",
+          "cook_wash": "高温煮洗",
+          "cotton": "棉麻",
+          "down_jacket": "羽绒服",
+          "eco": "节能",
+          "enzyme": "酶洗",
+          "fast_wash": "快洗",
+          "fast_wash_30": "快洗30",
+          "fiber": "化纤",
           "hot_wind_dry": "热风暖衣",
+          "intelligent": "智能",
+          "kids": "童装",
+          "mixed_wash": "混合洗",
+          "quick_wash": "快速洗",
+          "rinsing_dehydration": "漂+脱",
+          "self_wash_5": "筒自洁",
+          "shirt": "衬衫",
+          "single_dehytration": "单脱水",
+          "single_drying": "单烘干",
           "small_wash_dry": "小件智洗烘",
           "socks": "袜子",
-          "underpants": "内裤"
+          "sport_clothes": "运动服",
+          "ssp": "SSP",
+          "standard": "标准",
+          "steep": "浸泡",
+          "underpants": "内裤",
+          "underwear": "文胸",
+          "water_ssp": "深度洁筒",
+          "wool": "羊毛"
         }
       },
       "db_running_status": {
@@ -1180,7 +1151,16 @@
         "name": "烘干温度"
       },
       "db_dry": {
-        "name": "烘干档位"
+        "name": "烘干档位",
+        "state": {
+          "关闭": "关闭",
+          "定时120": "定时120",
+          "定时180": "定时180",
+          "定时240": "定时240",
+          "定时30": "定时30",
+          "定时60": "定时60",
+          "智能": "智能"
+        }
       },
       "dryness_level": {
         "name": "干燥程度"
@@ -1731,7 +1711,6 @@
       "power_on_time": {
         "name": "开机时间",
         "state": {
-          "off": "关闭",
           "15": "15分钟",
           "30": "30分钟",
           "45": "45分钟",
@@ -1767,13 +1746,13 @@
           "1260": "21小时",
           "1320": "22小时",
           "1380": "23小时",
-          "1440": "24小时"
+          "1440": "24小时",
+          "off": "关闭"
         }
       },
       "power_off_time": {
         "name": "关机时间",
         "state": {
-          "off": "关闭",
           "15": "15分钟",
           "30": "30分钟",
           "45": "45分钟",
@@ -1809,7 +1788,8 @@
           "1260": "21小时",
           "1320": "22小时",
           "1380": "23小时",
-          "1440": "24小时"
+          "1440": "24小时",
+          "off": "关闭"
         }
       },
       "wind_pressure": {
@@ -1929,6 +1909,104 @@
           "3": "中档",
           "4": "中高档",
           "5": "高档"
+        }
+      },
+      "dry_time": {
+        "name": "烘干时长",
+        "state": {
+          "120分钟": "120分钟",
+          "180分钟": "180分钟",
+          "240分钟": "240分钟",
+          "30分钟": "30分钟",
+          "60分钟": "60分钟",
+          "90分钟": "90分钟",
+          "关闭": "关闭"
+        }
+      },
+      "dc_program": {
+        "name": "烘干程序",
+        "state": {
+          "ai_intelligent_dry": "AI智能烘",
+          "air_wash": "空气洗",
+          "baby_clothes": "婴童装",
+          "bedsheet": "床单",
+          "big": "大物",
+          "bracket_dry": "支架烘",
+          "bucket_self_clean": "筒自洁",
+          "cold_air_fresh_air": "冷风清新",
+          "cotton": "棉织物",
+          "degerm": "除菌",
+          "dehumidification": "除潮",
+          "dehumidify": "除湿",
+          "down_jacket": "羽绒服",
+          "eco_dry": "节能烘",
+          "fiber": "化纤",
+          "fixed_time_dry": "定时烘",
+          "four_piece_suit": "四件套",
+          "fresh_air": "清新",
+          "hot_air_dry": "热风烘干",
+          "intelligent_dry": "智能烘",
+          "ion_degerm": "离子除菌",
+          "jacket": "夹克",
+          "jean": "牛仔",
+          "light_dry": "轻柔烘",
+          "light_dry_baby_warm_clothe": "轻柔烘婴童暖衣",
+          "light_dry_big": "轻柔烘大物",
+          "light_dry_chiffon": "轻柔烘雪纺",
+          "light_dry_cotton": "轻柔烘棉织物",
+          "light_dry_down_jacket": "轻柔烘羽绒",
+          "light_dry_leather_clothe_care": "轻柔烘皮革护理",
+          "light_dry_mink_skin": "轻柔烘皮草",
+          "light_dry_pajamas": "轻柔烘睡衣",
+          "light_dry_pizex": "轻柔烘派克服",
+          "light_dry_plush_toy": "轻柔烘毛绒玩具",
+          "light_dry_seasonal_dispel": "轻柔烘季节驱散",
+          "light_dry_shirt": "轻柔烘衬衫",
+          "light_dry_silk": "轻柔烘丝绸",
+          "light_dry_silk_quilt": "轻柔烘蚕丝被",
+          "light_dry_suit": "轻柔烘西装",
+          "light_dry_towel": "轻柔烘毛巾",
+          "light_dry_wool": "轻柔烘羊毛",
+          "light_dry_wool_coat": "轻柔烘毛呢大衣",
+          "low_temp_dry": "低温烘",
+          "mixed_wash": "混合洗",
+          "night_dry": "夜间烘",
+          "outdoor": "户外服",
+          "plush": "毛绒",
+          "quick_dry": "快烘",
+          "quick_dry_clothes": "速烘衣物",
+          "shirt": "衬衫",
+          "silk": "丝绸",
+          "small": "小件",
+          "sport_clothes": "运动服",
+          "standard": "标准",
+          "steam_care": "蒸汽护理",
+          "sun_quilt": "晒被",
+          "towel": "毛巾",
+          "underwear": "内衣",
+          "uniforms": "工装",
+          "western_trouser": "西裤",
+          "wool": "羊毛",
+          "wool_care": "羊毛护理",
+          "yoga_clothes": "瑜伽服"
+        }
+      },
+      "smell_time": {
+        "name": "除味时长",
+        "state": {
+          "120分钟": "120分钟",
+          "30分钟": "30分钟",
+          "60分钟": "60分钟",
+          "90分钟": "90分钟",
+          "关闭": "关闭"
+        }
+      },
+      "temperature_level": {
+        "name": "温度档位",
+        "state": {
+          "中温": "中温",
+          "低温": "低温",
+          "高温": "高温"
         }
       }
     },
@@ -2955,20 +3033,20 @@
       "ud_swing_angle": {
         "name": "上下摆风角度",
         "state": {
-          "off": "关闭",
-          "on": "开",
           "30": "30°",
           "60": "60°",
-          "135": "135°"
+          "135": "135°",
+          "off": "关闭",
+          "on": "开"
         }
       },
       "lr_swing_angle": {
         "name": "左右摆风角度",
         "state": {
-          "off": "关闭",
           "30": "30°",
           "60": "60°",
           "120": "120°",
+          "off": "关闭",
           "default": "整幅",
           "diy": "自定义",
           "normal": "定点幅度",
@@ -3235,6 +3313,52 @@
       },
       "filter_use_per": {
         "name": "滤芯使用百分比"
+      },
+      "db_appointment_end_time": {
+        "name": "洗涤预约结束时间"
+      },
+      "dc_appointment_end_time": {
+        "name": "烘干预约结束时间"
+      },
+      "dc_dry_status": {
+        "name": "烘干状态",
+        "state": {
+          "heating": "加热",
+          "ironing": "熨烫",
+          "cooling": "冷却",
+          "ending": "结束中",
+          "preventwrinkling": "防皱中",
+          "sterilizing": "杀菌中",
+          "steamironing": "蒸汽熨烫",
+          "dampproofing": "防潮中"
+        }
+      },
+      "dc_error_code": {
+        "name": "烘干错误代码"
+      },
+      "dc_intensity": {
+        "name": "烘干强度"
+      },
+      "dc_material": {
+        "name": "烘干材质"
+      },
+      "dc_remain_time": {
+        "name": "烘干剩余时间"
+      },
+      "dc_running_status": {
+        "name": "烘干运行状态",
+        "state": {
+          "off": "关闭",
+          "standby": "待机",
+          "start": "启动",
+          "pause": "暂停",
+          "end": "结束",
+          "fault": "故障",
+          "delay_choosing": "延时选择",
+          "delay": "延时",
+          "delay_pause": "延时暂停",
+          "end_prevent_wrinkle": "防皱结束"
+        }
       }
     },
     "light": {
@@ -3457,6 +3581,12 @@
       },
       "area2_gear": {
         "name": "双区区域2档位"
+      },
+      "db_appointment_time": {
+        "name": "洗涤预约时长"
+      },
+      "dc_appointment_time": {
+        "name": "烘干预约时长"
       }
     },
     "fan": {
@@ -4679,6 +4809,74 @@
       },
       "water_pump": {
         "name": "水泵"
+      },
+      "db_appointment": {
+        "name": "洗涤预约",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "db_control_status": {
+        "name": "洗涤启停",
+        "state": {
+          "pause": "暂停",
+          "start": "启动"
+        }
+      },
+      "dc_ai": {
+        "name": "AI智能烘"
+      },
+      "dc_appointment": {
+        "name": "烘干预约",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "dc_baby_lock": {
+        "name": "烘干童锁"
+      },
+      "dc_control_status": {
+        "name": "烘干启停",
+        "state": {
+          "pause": "暂停",
+          "start": "启动"
+        }
+      },
+      "dc_cycle_memory": {
+        "name": "筒记忆"
+      },
+      "dc_intelligent_dampproof": {
+        "name": "智能防潮"
+      },
+      "dc_light": {
+        "name": "烘干照明"
+      },
+      "dc_multidimensional_sterilize": {
+        "name": "多维除菌"
+      },
+      "dc_power": {
+        "name": "烘干电源",
+        "state": {
+          "off": "关闭",
+          "on": "开启"
+        }
+      },
+      "dc_prevent_wrinkle": {
+        "name": "防皱"
+      },
+      "dc_remind_sound": {
+        "name": "提示音"
+      },
+      "dc_smell": {
+        "name": "除味"
+      },
+      "dc_steam": {
+        "name": "蒸汽"
+      },
+      "dc_sterilize": {
+        "name": "杀菌"
       }
     },
     "text": {

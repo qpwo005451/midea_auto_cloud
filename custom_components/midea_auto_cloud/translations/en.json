@@ -845,16 +845,41 @@
         }
       },
       "dehydration_speed": {
-        "name": "Dehydration Speed"
+        "name": "Dehydration Speed",
+        "state": {
+          "1000转": "1000 rpm",
+          "800转": "800 rpm",
+          "免脱水": "No spin"
+        }
       },
       "soak_count": {
-        "name": "Rinse Count"
+        "name": "Rinse Count",
+        "state": {
+          "1次": "1 time",
+          "2次": "2 times",
+          "3次": "3 times",
+          "4次": "4 times",
+          "5次": "5 times"
+        }
       },
       "detergent": {
-        "name": "Detergent"
+        "name": "Detergent",
+        "state": {
+          "L1": "L1",
+          "L2": "L2",
+          "L3": "L3",
+          "关闭": "Off"
+        }
       },
       "temperature": {
-        "name": "Temperature"
+        "name": "Temperature",
+        "state": {
+          "30℃": "30°C",
+          "40℃": "40°C",
+          "60℃": "60°C",
+          "95℃": "95°C",
+          "冷水": "Cold water"
+        }
       },
       "water_status": {
         "name": "Water Status",
@@ -975,7 +1000,44 @@
         "name": "DB Position"
       },
       "db_program": {
-        "name": "DB Program"
+        "name": "DB Program",
+        "state": {
+          "air_wash": "air wash",
+          "baby_clothes": "baby clothes",
+          "baby_clothes_dry": "Baby Clothes Dry",
+          "big": "big clothes",
+          "clean_stains": "clean stains",
+          "cold_wash": "cold wash",
+          "color": "color clothes",
+          "cook_wash": "cook wash",
+          "cotton": "cotton",
+          "down_jacket": "down jacket",
+          "eco": "eco",
+          "enzyme": "enzyme",
+          "fast_wash": "fast wash 15min",
+          "fast_wash_30": "fast wash 30min",
+          "fiber": "fiber",
+          "hot_wind_dry": "Hot Air Dry",
+          "intelligent": "intelligent",
+          "kids": "kids",
+          "mixed_wash": "mixed wash",
+          "quick_wash": "quick wash",
+          "rinsing_dehydration": "rinsing and dehydration",
+          "self_wash_5": "self wash 5min",
+          "shirt": "shirt",
+          "single_dehytration": "single dehytration",
+          "single_drying": "single drying",
+          "small_wash_dry": "Small Load Wash & Dry",
+          "socks": "Socks",
+          "sport_clothes": "sport clothes",
+          "ssp": "self-cleaning mode",
+          "standard": "standard",
+          "steep": "steep",
+          "underpants": "Underpants",
+          "underwear": "underwear",
+          "water_ssp": "water self-cleaning mode",
+          "wool": "wool"
+        }
       },
       "db_running_status": {
         "name": "DB Running Status"
@@ -987,7 +1049,16 @@
         "name": "DB Temperature"
       },
       "db_dry": {
-        "name": "DB Dry"
+        "name": "DB Dry",
+        "state": {
+          "关闭": "Off",
+          "定时120": "120 minutes",
+          "定时180": "180 minutes",
+          "定时240": "240 minutes",
+          "定时30": "30 minutes",
+          "定时60": "60 minutes",
+          "智能": "Smart"
+        }
       },
       "water_level": {
         "name": "Water Level",
@@ -1456,7 +1527,6 @@
       "power_on_time": {
         "name": "Power On Time",
         "state": {
-          "off": "Off",
           "15": "15 min",
           "30": "30 min",
           "45": "45 min",
@@ -1492,13 +1562,13 @@
           "1260": "21 h",
           "1320": "22 h",
           "1380": "23 h",
-          "1440": "24 h"
+          "1440": "24 h",
+          "off": "Off"
         }
       },
       "power_off_time": {
         "name": "Power Off Time",
         "state": {
-          "off": "Off",
           "15": "15 min",
           "30": "30 min",
           "45": "45 min",
@@ -1534,7 +1604,8 @@
           "1260": "21 h",
           "1320": "22 h",
           "1380": "23 h",
-          "1440": "24 h"
+          "1440": "24 h",
+          "off": "Off"
         }
       },
       "wind_pressure": {
@@ -1654,6 +1725,104 @@
           "3": "Medium",
           "4": "Medium High",
           "5": "High"
+        }
+      },
+      "dry_time": {
+        "name": "Dry Duration",
+        "state": {
+          "120分钟": "120 minutes",
+          "180分钟": "180 minutes",
+          "240分钟": "240 minutes",
+          "30分钟": "30 minutes",
+          "60分钟": "60 minutes",
+          "90分钟": "90 minutes",
+          "关闭": "Off"
+        }
+      },
+      "dc_program": {
+        "name": "Dry Program",
+        "state": {
+          "ai_intelligent_dry": "AI Smart Dry",
+          "air_wash": "Air Wash",
+          "baby_clothes": "Baby Clothes",
+          "bedsheet": "Bedsheets",
+          "big": "Bulky Items",
+          "bracket_dry": "Rack Dry",
+          "bucket_self_clean": "Drum Self Clean",
+          "cold_air_fresh_air": "Cold Air Freshen",
+          "cotton": "Cotton",
+          "degerm": "Sterilize",
+          "dehumidification": "Moisture Removal",
+          "dehumidify": "Dehumidify",
+          "down_jacket": "Down Jacket",
+          "eco_dry": "Eco Dry",
+          "fiber": "Synthetics",
+          "fixed_time_dry": "Timed Dry",
+          "four_piece_suit": "Sheet Set",
+          "fresh_air": "Fresh Air",
+          "hot_air_dry": "Hot Air Dry",
+          "intelligent_dry": "Smart Dry",
+          "ion_degerm": "Ion Sterilize",
+          "jacket": "Jackets",
+          "jean": "Jeans",
+          "light_dry": "Gentle Dry",
+          "light_dry_baby_warm_clothe": "Gentle Dry Baby Warmwear",
+          "light_dry_big": "Gentle Dry Bulky Items",
+          "light_dry_chiffon": "Gentle Dry Chiffon",
+          "light_dry_cotton": "Gentle Dry Cotton",
+          "light_dry_down_jacket": "Gentle Dry Down Jacket",
+          "light_dry_leather_clothe_care": "Gentle Dry Leather Care",
+          "light_dry_mink_skin": "Gentle Dry Fur",
+          "light_dry_pajamas": "Gentle Dry Pajamas",
+          "light_dry_pizex": "Gentle Dry Parka",
+          "light_dry_plush_toy": "Gentle Dry Plush Toys",
+          "light_dry_seasonal_dispel": "Gentle Dry Seasonal Refresh",
+          "light_dry_shirt": "Gentle Dry Shirts",
+          "light_dry_silk": "Gentle Dry Silk",
+          "light_dry_silk_quilt": "Gentle Dry Silk Quilt",
+          "light_dry_suit": "Gentle Dry Suits",
+          "light_dry_towel": "Gentle Dry Towels",
+          "light_dry_wool": "Gentle Dry Wool",
+          "light_dry_wool_coat": "Gentle Dry Wool Coat",
+          "low_temp_dry": "Low Temp Dry",
+          "mixed_wash": "Mixed Wash",
+          "night_dry": "Night Dry",
+          "outdoor": "Outdoor Wear",
+          "plush": "Plush",
+          "quick_dry": "Quick Dry",
+          "quick_dry_clothes": "Quick Dry Clothes",
+          "shirt": "Shirts",
+          "silk": "Silk",
+          "small": "Small Items",
+          "sport_clothes": "Sportswear",
+          "standard": "Standard",
+          "steam_care": "Steam Care",
+          "sun_quilt": "Quilt Refresh",
+          "towel": "Towels",
+          "underwear": "Underwear",
+          "uniforms": "Uniforms",
+          "western_trouser": "Dress Pants",
+          "wool": "Wool",
+          "wool_care": "Wool Care",
+          "yoga_clothes": "Yoga Wear"
+        }
+      },
+      "smell_time": {
+        "name": "Deodorize Duration",
+        "state": {
+          "120分钟": "120 minutes",
+          "30分钟": "30 minutes",
+          "60分钟": "60 minutes",
+          "90分钟": "90 minutes",
+          "关闭": "Off"
+        }
+      },
+      "temperature_level": {
+        "name": "Temperature Level",
+        "state": {
+          "中温": "Medium",
+          "低温": "Low",
+          "高温": "High"
         }
       }
     },
@@ -2619,20 +2788,20 @@
       "ud_swing_angle": {
         "name": "UD Swing Angle",
         "state": {
-          "off": "Off",
-          "on": "On",
           "30": "30°",
           "60": "60°",
-          "135": "135°"
+          "135": "135°",
+          "off": "Off",
+          "on": "On"
         }
       },
       "lr_swing_angle": {
         "name": "LR Swing Angle",
         "state": {
-          "off": "Off",
           "30": "30°",
           "60": "60°",
           "120": "120°",
+          "off": "Off",
           "default": "Full",
           "diy": "DIY",
           "normal": "Fixed angle",
@@ -2902,6 +3071,30 @@
       },
       "indoor_humidity": {
         "name": "Indoor Humidity"
+      },
+      "db_appointment_end_time": {
+        "name": "Washer Appointment End Time"
+      },
+      "dc_appointment_end_time": {
+        "name": "Dryer Appointment End Time"
+      },
+      "dc_dry_status": {
+        "name": "Dry Status"
+      },
+      "dc_error_code": {
+        "name": "Dry Error Code"
+      },
+      "dc_intensity": {
+        "name": "Dry Intensity"
+      },
+      "dc_material": {
+        "name": "Dry Material"
+      },
+      "dc_remain_time": {
+        "name": "Dry Remaining Time"
+      },
+      "dc_running_status": {
+        "name": "Dry Running Status"
       }
     },
     "light": {
@@ -3106,6 +3299,12 @@
       },
       "area2_gear": {
         "name": "Double Area Area 2 Gear"
+      },
+      "db_appointment_time": {
+        "name": "Washer Appointment Duration"
+      },
+      "dc_appointment_time": {
+        "name": "Dryer Appointment Duration"
       }
     },
     "fan": {
@@ -4327,6 +4526,74 @@
       },
       "water_pump": {
         "name": "Water Pump"
+      },
+      "db_appointment": {
+        "name": "Washer Appointment",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "db_control_status": {
+        "name": "Washer Start/Stop",
+        "state": {
+          "pause": "Pause",
+          "start": "Start"
+        }
+      },
+      "dc_ai": {
+        "name": "AI Smart Dry"
+      },
+      "dc_appointment": {
+        "name": "Dryer Appointment",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "dc_baby_lock": {
+        "name": "Dryer Child Lock"
+      },
+      "dc_control_status": {
+        "name": "Dryer Start/Stop",
+        "state": {
+          "pause": "Pause",
+          "start": "Start"
+        }
+      },
+      "dc_cycle_memory": {
+        "name": "Cycle Memory"
+      },
+      "dc_intelligent_dampproof": {
+        "name": "Smart Damp Proof"
+      },
+      "dc_light": {
+        "name": "Dryer Light"
+      },
+      "dc_multidimensional_sterilize": {
+        "name": "Multi-D Sterilize"
+      },
+      "dc_power": {
+        "name": "Dryer Power",
+        "state": {
+          "off": "Off",
+          "on": "On"
+        }
+      },
+      "dc_prevent_wrinkle": {
+        "name": "Wrinkle Prevention"
+      },
+      "dc_remind_sound": {
+        "name": "Reminder Sound"
+      },
+      "dc_smell": {
+        "name": "Deodorize"
+      },
+      "dc_steam": {
+        "name": "Steam"
+      },
+      "dc_sterilize": {
+        "name": "Sterilize"
       }
     },
     "text": {
