@@ -163,3 +163,52 @@ async def test_device_boundary_dc_write_has_no_location_side_effects() -> None:
     assert control == {"dc_program": "fiber"}
     assert device.attributes["db_location"] == before["db_location"]
     assert device.attributes["db_location_selection"] == before["db_location_selection"]
+
+
+@pytest.mark.asyncio
+async def test_invalid_db_position_preserves_current_location() -> None:
+    modules = load_modules("core.device")
+    cloud = _recognized_cloud(modules["core.device"], [])
+    device = make_device(
+        modules["core.device"],
+        cloud=cloud,
+        attributes={
+            "db_position": 7,
+            "db_location": 1,
+            "db_program": "standard",
+        },
+    )
+
+    assert await device.set_attributes({"db_program": "mixed_wash"}) is True
+    assert cloud.controls[0]["control"] == {
+        "db_program": "mixed_wash",
+        "db_location": 1,
+    }
+    assert device.attributes["db_location"] == 1
+
+
+@pytest.mark.asyncio
+async def test_ordinary_db_write_never_commits_centralized_selection_route() -> None:
+    modules = load_modules("core.device")
+    cloud = _recognized_cloud(modules["core.device"], [])
+    device = make_device(
+        modules["core.device"],
+        cloud=cloud,
+        attributes={
+            "db_position": 0,
+            "db_location": 1,
+            "db_location_selection": "left",
+            "db_program": "standard",
+        },
+    )
+    device.set_centralized(["db_location_selection"])
+    before = dict(device.attributes)
+
+    assert await device.set_attributes({"db_program": "mixed_wash"}) is True
+    assert cloud.controls[0]["control"] == {
+        "db_location_selection": "left",
+        "db_program": "mixed_wash",
+        "db_location": 2,
+    }
+    assert device.attributes["db_location"] == before["db_location"]
+    assert device.attributes["db_location_selection"] == before["db_location_selection"]
