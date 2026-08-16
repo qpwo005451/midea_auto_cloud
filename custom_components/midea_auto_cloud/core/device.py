@@ -132,11 +132,13 @@ class MiedaDevice(threading.Thread):
         elif value == "right":
             status["db_location"] = 2
 
-    def _commit_t0xd9_derived_location(self, sent: bool, status: dict) -> bool:
+    def _commit_t0xd9_derived_location(
+        self, sent: bool, status: dict, explicit_selection: bool
+    ) -> bool:
         if (
             sent
+            and explicit_selection
             and self._device_type == 0xD9
-            and "db_location_selection" in status
             and "db_location" in status
         ):
             self._attributes["db_location"] = status["db_location"]
@@ -146,11 +148,9 @@ class MiedaDevice(threading.Thread):
         # 根据db_position调整T0xD9复式洗衣机的db_location
         db_position = self._attributes.get("db_position", 1)
         current_location = self._attributes.get("db_location", 1)
-        
-        if db_position == 1:
-            # db_position = 1，db_location 保持不变
-            calculated_location = current_location
-        elif db_position == 0:
+        calculated_location = current_location
+
+        if db_position == 0:
             # db_position = 0，db_location 切换为另一个选项
             calculated_location = 2 if current_location == 1 else 1
         
@@ -408,6 +408,7 @@ class MiedaDevice(threading.Thread):
 
     async def set_attribute(self, attribute, value) -> bool:
         if self._has_attribute(attribute):
+            explicit_selection = attribute == "db_location_selection"
             new_status = {}
             for attr in self._centralized:
                 new_status[attr] = self._attributes.get(attr)
@@ -432,7 +433,9 @@ class MiedaDevice(threading.Thread):
                         nested_status, status=status_for_lua
                     ):
                         sent = await self._build_send(set_cmd)
-                        return self._commit_t0xd9_derived_location(sent, new_status)
+                        return self._commit_t0xd9_derived_location(
+                        sent, new_status, explicit_selection
+                    )
                 except Exception as e:
                     MideaLogger.debug(f"LuaRuntimeError in set_attribute {nested_status}: {repr(e)}")
                     traceback.print_exc()
@@ -448,17 +451,22 @@ class MiedaDevice(threading.Thread):
                         manufacturer_code=self._manufacturer_code,
                         control=nested_status,
                         status=status_for_lua)
-                    return self._commit_t0xd9_derived_location(sent, new_status)
+                    return self._commit_t0xd9_derived_location(
+                        sent, new_status, explicit_selection
+                    )
                 elif isinstance(cloud, MeijuCloud):
                     sent = await cloud.send_device_control(
                         self._device_id, control=nested_status, status=status_for_lua
                     )
-                    return self._commit_t0xd9_derived_location(sent, new_status)
+                    return self._commit_t0xd9_derived_location(
+                        sent, new_status, explicit_selection
+                    )
             return False
         return True
 
     async def set_attributes(self, attributes) -> bool:
         """下发控制。返回控制是否送达（云端确认/设备应答），供调用方上报失败。"""
+        explicit_selection = "db_location_selection" in attributes
         new_status = {}
         for attr in self._centralized:
             new_status[attr] = self._attributes.get(attr)
@@ -490,7 +498,9 @@ class MiedaDevice(threading.Thread):
                         nested_status, status=status_for_lua
                     ):
                         sent = await self._build_send(set_cmd)
-                        return self._commit_t0xd9_derived_location(sent, new_status)
+                        return self._commit_t0xd9_derived_location(
+                        sent, new_status, explicit_selection
+                    )
                 except Exception as e:
                     MideaLogger.debug(f"LuaRuntimeError in set_attributes {nested_status}: {repr(e)}")
                     traceback.print_exc()
@@ -506,12 +516,16 @@ class MiedaDevice(threading.Thread):
                         manufacturer_code=self._manufacturer_code,
                         control=nested_status,
                         status=status_for_lua)
-                    return self._commit_t0xd9_derived_location(sent, new_status)
+                    return self._commit_t0xd9_derived_location(
+                        sent, new_status, explicit_selection
+                    )
                 elif isinstance(cloud, MeijuCloud):
                     sent = await cloud.send_device_control(
                         self._device_id, control=nested_status, status=status_for_lua
                     )
-                    return self._commit_t0xd9_derived_location(sent, new_status)
+                    return self._commit_t0xd9_derived_location(
+                        sent, new_status, explicit_selection
+                    )
             return False
         return True
 
