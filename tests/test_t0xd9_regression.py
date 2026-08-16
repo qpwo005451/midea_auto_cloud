@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import ast
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -79,13 +81,20 @@ def test_t0xd9_translation_effective_keys_and_select_states(
 
             states = translated_entity.get("state", {})
             option_keys = set((config.get("options") or {}).keys())
+            translatable_options = {
+                key for key in option_keys
+                if re.fullmatch(r"[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?", key)
+            }
             actual_keys = {
                 key for key, label in states.items()
                 if isinstance(label, str) and label.strip()
             }
-            absent = sorted(option_keys - actual_keys)
+            absent = sorted(translatable_options - actual_keys)
             if absent:
                 missing_states.append(f"{effective_key}: {absent}")
+            assert not (option_keys - translatable_options) & set(states), (
+                f"{language} {effective_key} exposes non-ASCII raw options as translation state keys"
+            )
             if effective_key in {"db_program", "dc_program"}:
                 assert set(states) == option_keys, (
                     f"{language} {effective_key} state keys differ from its exact option set"
@@ -93,6 +102,59 @@ def test_t0xd9_translation_effective_keys_and_select_states(
 
     assert not missing_entities, f"{language} missing effective entity keys: {missing_entities}"
     assert not missing_states, f"{language} missing non-empty select states: {missing_states}"
+
+@pytest.mark.parametrize("language", ["en.json", "zh-Hans.json"])
+def test_translation_state_keys_are_hassfest_compatible(
+    repo_root: Path, language: str
+) -> None:
+    translations = _read_translation(repo_root, language)["entity"]
+    invalid = []
+    pattern = re.compile(r"[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?")
+
+    for platform, entities in translations.items():
+        if not isinstance(entities, dict):
+            continue
+        for entity_key, config in entities.items():
+            if not isinstance(config, dict):
+                continue
+            for state_key in config.get("state", {}):
+                if not pattern.fullmatch(state_key):
+                    invalid.append(f"{platform}.{entity_key}.state.{state_key}")
+
+    assert not invalid, f"{language} has hassfest-invalid state keys: {invalid}"
+
+
+def test_integration_declares_config_entry_only_schema(repo_root: Path) -> None:
+    init_path = repo_root / "custom_components" / "midea_auto_cloud" / "__init__.py"
+    tree = ast.parse(init_path.read_text(encoding="utf-8"))
+
+    has_cv_import = any(
+        isinstance(node, ast.Import)
+        and any(
+            alias.name == "homeassistant.helpers.config_validation" and alias.asname == "cv"
+            for alias in node.names
+        )
+        for node in tree.body
+    )
+    schema_assignments = [
+        node for node in tree.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == "CONFIG_SCHEMA"
+            for target in node.targets
+        )
+    ]
+
+    assert has_cv_import
+    assert len(schema_assignments) == 1
+    value = schema_assignments[0].value
+    assert isinstance(value, ast.Call)
+    assert isinstance(value.func, ast.Attribute)
+    assert isinstance(value.func.value, ast.Name) and value.func.value.id == "cv"
+    assert value.func.attr == "config_entry_only_config_schema"
+    assert len(value.args) == 1
+    assert isinstance(value.args[0], ast.Name) and value.args[0].id == "DOMAIN"
+
 
 def _read_deployed_contract(repo_root: Path) -> dict:
     fixture_path = repo_root / "tests" / "fixtures" / "t0xd9_deployed_contract.json"
