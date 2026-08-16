@@ -132,6 +132,16 @@ class MiedaDevice(threading.Thread):
         elif value == "right":
             status["db_location"] = 2
 
+    def _commit_t0xd9_derived_location(self, sent: bool, status: dict) -> bool:
+        if (
+            sent
+            and self._device_type == 0xD9
+            and "db_location_selection" in status
+            and "db_location" in status
+        ):
+            self._attributes["db_location"] = status["db_location"]
+        return sent
+
     def _adjust_t0xd9_db_location_based_on_position(self, status=None):
         # 根据db_position调整T0xD9复式洗衣机的db_location
         db_position = self._attributes.get("db_position", 1)
@@ -421,7 +431,8 @@ class MiedaDevice(threading.Thread):
                     if set_cmd := await self._lua_runtime.async_build_control(
                         nested_status, status=status_for_lua
                     ):
-                        return await self._build_send(set_cmd)
+                        sent = await self._build_send(set_cmd)
+                        return self._commit_t0xd9_derived_location(sent, new_status)
                 except Exception as e:
                     MideaLogger.debug(f"LuaRuntimeError in set_attribute {nested_status}: {repr(e)}")
                     traceback.print_exc()
@@ -429,7 +440,7 @@ class MiedaDevice(threading.Thread):
             cloud = self._cloud
             if cloud and hasattr(cloud, "send_device_control"):
                 if isinstance(cloud, MSmartHomeCloud):
-                    return await cloud.send_device_control(
+                    sent = await cloud.send_device_control(
                         appliance_code=self._device_id,
                         device_type=self.device_type,
                         sn=self.sn,
@@ -437,8 +448,12 @@ class MiedaDevice(threading.Thread):
                         manufacturer_code=self._manufacturer_code,
                         control=nested_status,
                         status=status_for_lua)
+                    return self._commit_t0xd9_derived_location(sent, new_status)
                 elif isinstance(cloud, MeijuCloud):
-                    return await cloud.send_device_control(self._device_id, control=nested_status, status=status_for_lua)
+                    sent = await cloud.send_device_control(
+                        self._device_id, control=nested_status, status=status_for_lua
+                    )
+                    return self._commit_t0xd9_derived_location(sent, new_status)
             return False
         return True
 
@@ -474,7 +489,8 @@ class MiedaDevice(threading.Thread):
                     if set_cmd := await self._lua_runtime.async_build_control(
                         nested_status, status=status_for_lua
                     ):
-                        return await self._build_send(set_cmd)
+                        sent = await self._build_send(set_cmd)
+                        return self._commit_t0xd9_derived_location(sent, new_status)
                 except Exception as e:
                     MideaLogger.debug(f"LuaRuntimeError in set_attributes {nested_status}: {repr(e)}")
                     traceback.print_exc()
@@ -482,7 +498,7 @@ class MiedaDevice(threading.Thread):
             cloud = self._cloud
             if cloud and hasattr(cloud, "send_device_control"):
                 if isinstance(cloud, MSmartHomeCloud):
-                    return await cloud.send_device_control(
+                    sent = await cloud.send_device_control(
                         appliance_code=self._device_id,
                         device_type=self.device_type,
                         sn=self.sn,
@@ -490,8 +506,12 @@ class MiedaDevice(threading.Thread):
                         manufacturer_code=self._manufacturer_code,
                         control=nested_status,
                         status=status_for_lua)
+                    return self._commit_t0xd9_derived_location(sent, new_status)
                 elif isinstance(cloud, MeijuCloud):
-                    return await cloud.send_device_control(self._device_id, control=nested_status, status=status_for_lua)
+                    sent = await cloud.send_device_control(
+                        self._device_id, control=nested_status, status=status_for_lua
+                    )
+                    return self._commit_t0xd9_derived_location(sent, new_status)
             return False
         return True
 
